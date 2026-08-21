@@ -750,6 +750,10 @@ body {
 }
 
 .project-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
     border-top: 1px solid var(--border-color);
     padding-top: 1.25rem;
     margin-top: auto;
