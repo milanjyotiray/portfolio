@@ -487,10 +487,10 @@ main,
 
 .hero-portrait img {
   width: 100%;
-  aspect-ratio: 1 / 1.04;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
-  filter: contrast(1.06);
+  display: block;
 }
 
 .portrait-tag {
