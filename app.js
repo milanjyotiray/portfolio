@@ -1,6 +1,6 @@
 /* Milanjyoti Ray — Essential Interactions Only (no heavy animations)
    Mobile nav, active nav tracking, project filter, inquiry topic selector,
-   raga guitar audio player, and EXACT unchanged Google Sheets Apps Script backend */
+   and EXACT unchanged Google Sheets Apps Script backend */
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Navigation
@@ -68,38 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Raga Guitar Audio Toggle (synced between navbar & book spotlight)
-  const audio = document.getElementById('bg-audio');
-  const audioToggle = document.getElementById('audio-toggle');
-  const audioLabel = document.getElementById('audio-label');
-  const bookAudioBtn = document.getElementById('book-audio-btn');
-  let isPlaying = false;
-
-  const syncAudio = (playing) => {
-    isPlaying = playing;
-    if (audioToggle) {
-      audioToggle.classList.toggle('is-playing', playing);
-      audioToggle.setAttribute('aria-pressed', String(playing));
-    }
-    if (audioLabel) audioLabel.textContent = playing ? 'On' : 'Raga';
-    if (bookAudioBtn) bookAudioBtn.textContent = playing ? 'Pause Raga Guitar' : 'Play Raga Guitar';
-  };
-
-  const toggleAudio = () => {
-    if (!audio) return;
-    if (isPlaying) {
-      audio.pause();
-      syncAudio(false);
-    } else {
-      audio.play().then(() => syncAudio(true)).catch(() => {
-        if (audioLabel) audioLabel.textContent = 'Err';
-      });
-    }
-  };
-  if (audioToggle) audioToggle.addEventListener('click', toggleAudio);
-  if (bookAudioBtn) bookAudioBtn.addEventListener('click', toggleAudio);
-
-  // 6. Google Sheets Contact Form (EXACT unchanged Apps Script URL & field names)
+  // 5. Google Sheets Contact Form (EXACT unchanged Apps Script URL & field names)
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
   const statusEl = document.getElementById('form-status');
