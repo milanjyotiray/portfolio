@@ -477,12 +477,20 @@ main,
 .hero-socials a:hover { color: var(--cyan); }
 
 .hero-portrait {
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  overflow: clip;
   max-width: 400px;
   justify-self: end;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.portrait-frame {
+  padding: 6px;
+  border-radius: 46% 54% 44% 56% / 34% 40% 28% 36%;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background-color: var(--surface);
+  overflow: hidden;
 }
 
 .hero-portrait img {
@@ -491,10 +499,11 @@ main,
   object-fit: cover;
   object-position: center top;
   display: block;
+  border-radius: 45% 55% 43% 57% / 33% 39% 27% 35%;
 }
 
 .portrait-tag {
-  padding: 0.85rem 1.1rem;
+  padding: 0.25rem 0.5rem 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -503,7 +512,6 @@ main,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--zinc-300);
-  border-top: 1px solid var(--border);
 }
 
 .tag-loc { color: var(--cyan); }
